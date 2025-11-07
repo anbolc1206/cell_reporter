@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-section">
+  <div class="card-body">
+    <h5 class="card-title">名單維護：{{ group.name }}</h5>
+    <form method="post">{% csrf_token %}
+      {{ formset.management_form }}
+      <div id="forms">
+      {% for f in formset %}
+        <div class="card mb-2">
+          <div class="card-body row g-2">
+            {{ f.member_id }}
+            <div class="col-5">{{ f.name.label_tag }} {{ f.name }}</div>
+            <div class="col-5">{{ f.phone.label_tag }} {{ f.phone }}</div>
+            <div class="col-2">{{ f.active.label_tag }} {{ f.active }}</div>
+            <div class="col-12 form-check mt-2">
+              {{ f.DELETE }} <label class="form-check-label">刪除</label>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+      <button class="btn btn-primary w-100" type="submit">儲存</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

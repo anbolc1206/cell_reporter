@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-section">
+  <div class="card-body">
+    <div class="progress-steps">步驟 3/6</div><h5 class="card-title">Section 3：小組長自述</h5>
+    <form method="post">{% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">靈命光景</label>
+        {{ form.spiritual_state }}
+      </div>
+      <div class="mb-3">
+        {{ form.spiritual_note.label_tag }} {{ form.spiritual_note }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">家人關係</label>
+        {{ form.family_state }}
+      </div>
+      <div class="mb-3">
+        {{ form.family_note.label_tag }} {{ form.family_note }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">工作人際</label>
+        {{ form.work_state }}
+      </div>
+      <div class="mb-3">
+        {{ form.work_note.label_tag }} {{ form.work_note }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">身體健康</label>
+        {{ form.health_state }}
+      </div>
+      <div class="mb-3">
+        {{ form.health_note.label_tag }} {{ form.health_note }}
+      </div>
+      <button class="btn btn-primary w-100" type="submit">下一步</button>
+    </form>
+  </div>
+</div>
+<script>
+// Hide all note fields by default
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[name$=_note]').forEach(n => n.closest('.mb-3').style.display='none');
+});
+</script>
+{% endblock %}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  function syncNote(selectName) {
+    const sel = document.querySelector(`[name=${selectName}]`);
+    if(!sel) return;
+    const noteRow = document.querySelector(`[name=${selectName.replace('_state','_note')}]`)?.closest('.mb-3');
+    if(!noteRow) return;
+    const val = sel.value;
+    if (val === '3') noteRow.style.display = '';
+    else noteRow.style.display = 'none';
+  }
+  ['spiritual_state','family_state','work_state','health_state'].forEach(syncNote);
+  document.body.addEventListener('change', (e)=>{
+    if (['spiritual_state','family_state','work_state','health_state'].includes(e.target.name)) {
+      syncNote(e.target.name);
+    }
+  });
+});
+</script>

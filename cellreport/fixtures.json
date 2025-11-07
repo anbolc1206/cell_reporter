@@ -1,0 +1,6 @@
+[
+  {"model": "cellreport.group", "pk": 1, "fields": {"name": "恩典小組", "leader_name": "張弟兄", "meeting_weekday": 4, "is_children_ministry": false}},
+  {"model": "cellreport.group", "pk": 2, "fields": {"name": "兒主-高年級", "leader_name": "", "meeting_weekday": 6, "is_children_ministry": true}},
+  {"model": "cellreport.member", "pk": 1, "fields": {"group": 1, "name": "王小明", "phone": "0912-000-001", "active": true}},
+  {"model": "cellreport.member", "pk": 2, "fields": {"group": 1, "name": "李小華", "phone": "0912-000-002", "active": true}}
+]

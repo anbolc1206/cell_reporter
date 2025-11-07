@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-section">
+  <div class="card-body">
+    <h5 class="card-title">安南靈糧堂小組回報系統</h5>
+    <form method="post">{% csrf_token %}
+      <p class="text-muted">帳號 = 手機號碼；密碼 = 4 位數（預設 1234）。</p>
+{{ form.as_p }}
+
+      <button class="btn btn-primary w-100" type="submit">登入</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

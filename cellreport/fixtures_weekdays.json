@@ -1,0 +1,112 @@
+[
+  {
+    "model": "cellreport.group",
+    "pk": 200,
+    "fields": {
+      "name": "呂底亞",
+      "leader_name": "",
+      "meeting_weekday": 3,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 201,
+    "fields": {
+      "name": "加利利",
+      "leader_name": "",
+      "meeting_weekday": 3,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 202,
+    "fields": {
+      "name": "多加",
+      "leader_name": "",
+      "meeting_weekday": 3,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 203,
+    "fields": {
+      "name": "毗努伊勒",
+      "leader_name": "",
+      "meeting_weekday": 3,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 204,
+    "fields": {
+      "name": "活力熊",
+      "leader_name": "",
+      "meeting_weekday": 4,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 205,
+    "fields": {
+      "name": "伯特利",
+      "leader_name": "",
+      "meeting_weekday": 4,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 206,
+    "fields": {
+      "name": "腓立比",
+      "leader_name": "",
+      "meeting_weekday": 4,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 207,
+    "fields": {
+      "name": "青橄欖",
+      "leader_name": "",
+      "meeting_weekday": 5,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 208,
+    "fields": {
+      "name": "基甸",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 209,
+    "fields": {
+      "name": "學生小組",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 210,
+    "fields": {
+      "name": "兒主",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  }
+]

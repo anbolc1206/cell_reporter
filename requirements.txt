@@ -1,0 +1,4 @@
+Django==5.0.6
+# Optional: pip install 'django-widget-tweaks' if you want more control of form rendering
+
+openpyxl==3.1.5

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>指派小組長到小組</h4>
+<form method="post" class="card p-3 mb-3">{% csrf_token %}
+  <div class="row g-2">
+    <div class="col-12 col-md-5">
+      <label class="form-label">使用者</label>
+      <select class="form-select" name="user_id">
+        {% for u in users %}<option value="{{ u.id }}">{{ u.username }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-md-5">
+      <label class="form-label">小組</label>
+      <select class="form-select" name="group_id">
+        {% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-md-2 d-grid">
+      <label class="form-label">&nbsp;</label>
+      <button class="btn btn-primary">指派</button>
+    </div>
+  </div>
+</form>
+<div class="card">
+  <div class="card-body">
+    <h6>現有指派</h6>
+    <table class="table table-sm">
+      <thead><tr><th>使用者</th><th>小組</th></tr></thead>
+      <tbody>
+        {% for m in mappings %}<tr><td>{{ m.user.username }}</td><td>{{ m.group.name }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

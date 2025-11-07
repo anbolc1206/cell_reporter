@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4>回報清單（最近200筆）</h4>
+<table class="table table-sm table-striped">
+  <thead><tr>
+    <th>日期</th><th>小組</th><th>總人數</th><th>建立者</th><th>時間</th>
+  </tr></thead>
+  <tbody>
+    {% for r in reports %}
+    <tr>
+      <td>{{ r.report_date }}</td>
+      <td>{{ r.group.name }}</td>
+      <td>{{ r.total_attendances }}</td>
+      <td>{{ r.created_by.username }}</td>
+      <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="text-muted">詳細檢視與匯出可在 /admin 以超級使用者進行。</p>
+{% endblock %}

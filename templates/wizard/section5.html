@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-section">
+  <div class="card-body">
+    <div class="progress-steps">步驟 5/6</div><h5 class="card-title">Section 5：小組回報</h5>
+    <form method="post">{% csrf_token %}
+      <div class="mb-3">{{ form.cell_summary.label_tag }} {{ form.cell_summary }}</div>
+      <button class="btn btn-primary w-100" type="submit">下一步</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

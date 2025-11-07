@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h5 class="mb-3">所有回報（最近 300 筆）</h5>
+<form method="get" class="card p-3 mb-3">
+  <label class="form-label">選擇小組</label>
+  <select class="form-select form-select-lg mb-2" name="group_id" onchange="this.form.submit()">
+    <option value="">全部小組</option>
+    {% for g in groups %}
+      <option value="{{ g.id }}" {% if selected_group_id and selected_group_id|add:'0' == g.id %}selected{% endif %}>{{ g.name }}</option>
+    {% endfor %}
+  </select>
+  <div class="d-grid d-md-flex gap-2">
+    <button class="btn btn-primary">套用</button>
+    <a class="btn btn-outline-secondary" href="{% url 'pastor_reports' %}">清除篩選</a>
+  </div>
+</form>
+
+<div class="d-grid gap-2">
+  {% for r in reports %}
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <div><b>{{ r.group.name }}</b></div>
+        <div class="text-muted">{{ r.report_date }}</div>
+      </div>
+      <div class="mt-2 small text-muted">建檔：{{ r.created_by.username }} · {{ r.created_at|date:"Y-m-d H:i" }}</div>
+      <hr>
+      <div class="row g-2 small">
+        <div class="col-12"><b>小組回報：</b>{{ r.cell_summary|default:"（未填）" }}</div>
+        <div class="col-12"><b>同工會：</b>{{ r.coworker_meeting|default:"（未填）" }}</div>
+        <div class="col-12"><b>小組長狀態：</b>
+          靈命={{ r.get_spiritual_state_display|default:"-" }}；
+          家人={{ r.get_family_state_display|default:"-" }}；
+          工作={{ r.get_work_state_display|default:"-" }}；
+          健康={{ r.get_health_state_display|default:"-" }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>目前沒有回報。</p>
+  {% endfor %}
+</div>
+{% endblock %}

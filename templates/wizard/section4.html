@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-section">
+  <div class="card-body">
+    <div class="progress-steps">步驟 4/6</div><h5 class="card-title">Section 4：本週新人</h5>
+    <form method="post">{% csrf_token %}
+      {{ count_form.management_form }}
+      <div class="mb-3">
+        {{ count_form.newcomers_count.label_tag }} {{ count_form.newcomers_count }}
+        <a class="btn btn-sm btn-outline-secondary" href="?n=" onclick="this.href='?n='+document.querySelector('[name=cnt-newcomers_count]').value">產生表格</a>
+      </div>
+      {% if newcomer_formset %}
+        {{ newcomer_formset.management_form }}
+        {% for f in newcomer_formset %}
+        <div class="card mb-2">
+          <div class="card-body row g-2">
+            <div class="col-6">{{ f.name.label_tag }} {{ f.name }}</div>
+            <div class="col-6">{{ f.phone.label_tag }} {{ f.phone }}</div>
+            <div class="col-6">{{ f.is_christian.label_tag }} {{ f.is_christian }}</div>
+            <div class="col-6">{{ f.source.label_tag }} {{ f.source }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      {% endif %}
+      <button class="btn btn-primary w-100" type="submit">下一步</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

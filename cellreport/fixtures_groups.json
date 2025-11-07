@@ -1,0 +1,102 @@
+[
+  {
+    "model": "cellreport.group",
+    "pk": 100,
+    "fields": {
+      "name": "呂底亞",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 101,
+    "fields": {
+      "name": "加利利",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 102,
+    "fields": {
+      "name": "多加",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 103,
+    "fields": {
+      "name": "毗努伊勒",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 104,
+    "fields": {
+      "name": "伯特利",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 105,
+    "fields": {
+      "name": "活力熊",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 106,
+    "fields": {
+      "name": "腓立比",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 107,
+    "fields": {
+      "name": "青橄欖",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 108,
+    "fields": {
+      "name": "基甸",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  },
+  {
+    "model": "cellreport.group",
+    "pk": 109,
+    "fields": {
+      "name": "學生小組",
+      "leader_name": "",
+      "meeting_weekday": 6,
+      "is_children_ministry": false
+    }
+  }
+]

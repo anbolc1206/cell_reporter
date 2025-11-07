@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-section">
+  <div class="card-body">
+    <div class="progress-steps">步驟 2/6</div><h5 class="card-title">Section 2：組員出席</h5>
+    <p class="text-muted">小組：<b>{{ group.name }}</b>．點選下列下拉選擇每位組員的出席情況。</p>
+    <div class="mb-2">
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'manage_members' group.id %}">新增/刪減組員</a>
+    </div>
+    <form method="post">{% csrf_token %}
+      {% for f in formset %}
+      <div class="card mb-2">
+        <div class="card-body">
+          {{ f.member_id }} 
+          <div class="fw-bold mb-2">{{ f.initial.member_name }}</div>
+          <div class="row g-2">
+  <div class="col-12 col-md-4"><label class="form-label">主日崇拜</label>{{ f.S }}</div>
+  <div class="col-12 col-md-4"><label class="form-label">小組出席</label>{{ f.C }}</div>
+  <div class="col-12 col-md-4"><label class="form-label">RPG</label>{{ f.R }}</div>
+</div>
+        </div>
+      </div>
+      {% endfor %}
+      <button class="btn btn-primary w-100" type="submit">下一步</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

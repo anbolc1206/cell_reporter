@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-section">
+  <div class="card-body">
+    <div class="progress-steps">步驟 1/6</div><h5 class="card-title">Section 1：小組與日期</h5>
+    <form method="post">{% csrf_token %}
+      <div class="mb-3">{{ form.group.label_tag }} {{ form.group }}</div>
+      <div class="mb-3">{{ form.leader_name.label_tag }} {{ form.leader_name }}</div>
+      <div class="mb-3">{{ form.report_date.label_tag }} {{ form.report_date }}</div>
+      <div class="mb-3">{{ form.total_attendances.label_tag }} {{ form.total_attendances }}</div>
+      <button class="btn btn-primary w-100" type="submit">下一步</button>
+    </form>
+  </div>
+</div>
+<script>
+// Auto fill leader name and date when group changes
+document.addEventListener('DOMContentLoaded', () => {
+  const groupSelect = document.querySelector('[name=group]');
+  const leaderInput = document.querySelector('[name=leader_name]');
+  groupSelect?.addEventListener('change', () => {
+    const txt = groupSelect.options[groupSelect.selectedIndex]?.text || '';
+    // naive leader parse is removed; rely on backend. Keep field as read-only visual.
+  });
+});
+</script>
+{% endblock %}
